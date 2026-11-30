@@ -1,7 +1,12 @@
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, convertToParamMap, RedirectCommand, Router } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  convertToParamMap,
+  RedirectCommand,
+  Router,
+} from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { firstValueFrom, isObservable, Observable } from 'rxjs';
 import { loaderInterceptor } from '../../interceptors/loader.interceptor';
@@ -94,7 +99,9 @@ describe('posts feature', () => {
 
     const value = await promise;
     expect(value).toBeInstanceOf(RedirectCommand);
-    expect(TestBed.inject(Router).serializeUrl((value as RedirectCommand).redirectTo as never)).toBe('/posts');
+    expect(
+      TestBed.inject(Router).serializeUrl((value as RedirectCommand).redirectTo as never),
+    ).toBe('/posts');
     expect(TestBed.inject(MessageService).messages.length).toBe(1);
   });
 });

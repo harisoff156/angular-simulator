@@ -8,11 +8,18 @@ import { MessageService } from '../services/message.service';
 
 @Component({
   selector: 'app-home-page',
-  imports: [HeroComponent, AboutHikeComponent, ProgramsComponent, DestinationsComponent, TravelBlogComponent],
+  imports: [
+    HeroComponent,
+    AboutHikeComponent,
+    ProgramsComponent,
+    DestinationsComponent,
+    TravelBlogComponent,
+  ],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
 export class HomePageComponent {
+
   protected readonly photos = [
     { name: 'balloons', alt: 'Путешественники среди воздушных шаров', wide: true },
     { name: 'map', alt: 'Карта и фотоаппарат', wide: false },
@@ -23,4 +30,5 @@ export class HomePageComponent {
   ];
 
   constructor(protected readonly messageService: MessageService) {}
+
 }

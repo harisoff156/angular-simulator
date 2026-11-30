@@ -9,13 +9,13 @@ const addToken = (req: HttpRequest<unknown>, token: string | null): HttpRequest<
   if (!token || !req.url.startsWith(API_HOST)) {
     return req;
   }
-  return req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+  return req.clone({ setHeaders: { Authorization: `Bearer ${ token }` } });
 };
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
 
-  if (req.url === `${AUTH_API_URL}/login` || req.url === `${AUTH_API_URL}/refresh`) {
+  if (req.url === `${ AUTH_API_URL }/login` || req.url === `${ AUTH_API_URL }/refresh`) {
     return next(req);
   }
 

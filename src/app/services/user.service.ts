@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, defer, Observable, of, tap } from 'rxjs';
-import { User } from '../models/user';
+import { IUser } from '../models/user';
 import { StorageService as LocalStorageService } from './storage.service';
 import { UserApiService } from './user-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
+
   private readonly storageKey = 'users';
-  private readonly usersSubject = new BehaviorSubject<User[]>([]);
+  private readonly usersSubject = new BehaviorSubject<IUser[]>([]);
   private readonly users$ = this.usersSubject.asObservable();
 
   constructor(
@@ -15,16 +16,16 @@ export class UserService {
     private readonly storage: LocalStorageService,
   ) {}
 
-  public setUsers(users: User[]): void {
+  setUsers(users: IUser[]): void {
     this.storage.setItem(this.storageKey, users);
     this.usersSubject.next(users);
   }
 
-  public getUsers(): Observable<User[]> {
+  getUsers(): Observable<IUser[]> {
     return this.users$;
   }
 
-  public addUser(user: User): void {
+  addUser(user: IUser): void {
     const users = this.usersSubject.value;
     let id = user.id;
     while (users.some((existingUser) => existingUser.id === id)) {
@@ -33,13 +34,13 @@ export class UserService {
     this.setUsers([...users, { ...user, id }]);
   }
 
-  public removeUser(id: number): void {
+  removeUser(id: number): void {
     this.setUsers(this.usersSubject.value.filter((user) => user.id !== id));
   }
 
-  public loadUsers(): Observable<User[]> {
+  loadUsers(): Observable<IUser[]> {
     return defer(() => {
-      const savedUsers = this.storage.getItem<User[]>(this.storageKey);
+      const savedUsers = this.storage.getItem<IUser[]>(this.storageKey);
       if (Array.isArray(savedUsers)) {
         this.usersSubject.next(savedUsers);
         return of(savedUsers);
@@ -51,4 +52,5 @@ export class UserService {
       );
     });
   }
+
 }

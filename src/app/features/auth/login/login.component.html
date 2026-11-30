@@ -12,7 +12,12 @@
 
     <label class="login__field">
       <span>Пароль</span>
-      <input pInputText type="password" formControlName="password" autocomplete="current-password" />
+      <input
+        pInputText
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+      />
       @if (form.controls.password.touched && form.controls.password.invalid) {
         <small class="login__error">Введите пароль</small>
       }
@@ -24,6 +29,8 @@
 
     <p-button type="submit" label="Войти" [disabled]="isSubmitting" />
 
-    <p class="login__hint">Тестовый вход DummyJSON: <code>emilys</code> / <code>emilyspass</code></p>
+    <p class="login__hint">
+      Тестовый вход DummyJSON: <code>emilys</code> / <code>emilyspass</code>
+    </p>
   </form>
 </section>

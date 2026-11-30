@@ -8,7 +8,7 @@ import {
   RendererStyleFlags2,
 } from '@angular/core';
 
-export interface GradientSettings {
+export interface IGradientSettings {
   delay?: number;
   colors?: string[];
   thickness?: string;
@@ -16,7 +16,8 @@ export interface GradientSettings {
 
 @Directive({ selector: '[appGradientBorder]' })
 export class GradientBorderDirective implements OnDestroy {
-  @Input() GradientConfiguration?: GradientSettings;
+
+  @Input() GradientConfiguration?: IGradientSettings;
 
   private readonly defaultDelay = 1000;
   private readonly defaultColors = ['#d9a46d', '#aa5151', '#3b8f8c', '#7a6bd6'];
@@ -63,10 +64,10 @@ export class GradientBorderDirective implements OnDestroy {
       : this.defaultColors;
     const thickness = this.GradientConfiguration?.thickness ?? this.defaultThickness;
     const fill = 'linear-gradient(var(--p-content-background), var(--p-content-background))';
-    const border = `linear-gradient(90deg, ${colors.join(', ')})`;
+    const border = `linear-gradient(90deg, ${ colors.join(', ') })`;
 
-    this.setStyle('border', `${thickness} solid transparent`);
-    this.setStyle('background-image', `${fill}, ${border}`);
+    this.setStyle('border', `${ thickness } solid transparent`);
+    this.setStyle('background-image', `${ fill }, ${ border }`);
     this.setStyle('background-origin', 'padding-box, border-box');
     this.setStyle('background-clip', 'padding-box, border-box');
     this.setStyle('background-size', '100% 100%, 300% 100%');
@@ -84,17 +85,19 @@ export class GradientBorderDirective implements OnDestroy {
     ];
 
     for (const property of properties) {
-      this.renderer.removeStyle(
-        this.element.nativeElement,
-        property,
-        RendererStyleFlags2.DashCase,
-      );
+      this.renderer.removeStyle(this.element.nativeElement, property, RendererStyleFlags2.DashCase);
     }
 
     this.renderer.removeClass(this.element.nativeElement, 'gradient-border-active');
   }
 
   private setStyle(property: string, value: string): void {
-    this.renderer.setStyle(this.element.nativeElement, property, value, RendererStyleFlags2.DashCase);
+    this.renderer.setStyle(
+      this.element.nativeElement,
+      property,
+      value,
+      RendererStyleFlags2.DashCase,
+    );
   }
+
 }

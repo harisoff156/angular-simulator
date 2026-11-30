@@ -18,13 +18,21 @@ import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
-  imports: [AsyncPipe, HeaderComponent, FooterComponent, MessageComponent, LoaderComponent, RouterOutlet],
+  imports: [
+    AsyncPipe,
+    HeaderComponent,
+    FooterComponent,
+    MessageComponent,
+    LoaderComponent,
+    RouterOutlet,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  public readonly numberCollection = new Collection<number>([10, 20, 30]);
-  public readonly colorCollection = new Collection<Color>([Color.Red, Color.Green, Color.Blue]);
+
+  readonly numberCollection = new Collection<number>([10, 20, 30]);
+  readonly colorCollection = new Collection<Color>([Color.RED, Color.GREEN, Color.BLUE]);
 
   constructor(
     private readonly storage: StorageService,
@@ -37,8 +45,8 @@ export class AppComponent {
     this.saveVisitCount();
   }
 
-  public isPrimaryColor(color: Color): boolean {
-    return color === Color.Red || color === Color.Green || color === Color.Blue;
+  isPrimaryColor(color: Color): boolean {
+    return color === Color.RED || color === Color.GREEN || color === Color.BLUE;
   }
 
   private saveLastVisitDate(): void {
@@ -49,6 +57,5 @@ export class AppComponent {
     const savedCount = Number(this.storage.getItem<number>('visitCount') ?? 0);
     this.storage.setItem('visitCount', (Number.isFinite(savedCount) ? savedCount : 0) + 1);
   }
+
 }
-
-

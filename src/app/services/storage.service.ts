@@ -2,11 +2,12 @@ import { Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class StorageService {
-  public setItem<T>(key: string, value: T): void {
+
+  setItem<T>(key: string, value: T): void {
     localStorage.setItem(key, JSON.stringify(value));
   }
 
-  public getItem<T>(key: string): T | null {
+  getItem<T>(key: string): T | null {
     const value = localStorage.getItem(key);
     if (value === null) return null;
     try {
@@ -16,11 +17,12 @@ export class StorageService {
     }
   }
 
-  public removeItem(key: string): void {
+  removeItem(key: string): void {
     localStorage.removeItem(key);
   }
 
-  public clear(): void {
+  clear(): void {
     localStorage.clear();
   }
+
 }
