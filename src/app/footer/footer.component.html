@@ -7,12 +7,23 @@
     <form (submit)="subscribe($event)">
       <label for="newsletter-email">Введите e-mail адрес</label>
       <div class="newsletter__fields">
-        <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="name@domain.com" required />
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="name@domain.com"
+          required
+        />
         <button class="site-button" type="submit">Подписаться на новости</button>
       </div>
       <p class="newsletter__terms">
         Подписываясь на новости, вы автоматически соглашаетесь с
-        <button type="button" class="text-button" (click)="messageService.showInfo('Условия рассылки пока недоступны.')">
+        <button
+          type="button"
+          class="text-button"
+          (click)="messageService.showInfo('Условия рассылки пока недоступны.')"
+        >
           условиями обработки персональных данных и правилами рекламных рассылок
         </button>
       </p>
@@ -23,16 +34,25 @@
     <div class="footer-main__inner">
       <section class="footer-company">
         <h2>Компания «РумТибет»</h2>
-        <p>Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.</p>
+        <p>
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.
+        </p>
         <div class="footer-company__contacts">
           <a href="mailto:info@domain.com">info@domain.com</a>
           <a href="tel:+71234567890">+7 (123) 456-78-90</a>
         </div>
         <div class="footer-company__socials">
-          <a aria-label="Telegram" href="https://telegram.org/"><fa-icon [icon]="['fab', 'telegram']" /></a>
+          <a aria-label="Telegram" href="https://telegram.org/"
+            ><fa-icon [icon]="['fab', 'telegram']"
+          /></a>
           <a aria-label="ВКонтакте" href="https://vk.com/"><fa-icon [icon]="['fab', 'vk']" /></a>
-          <a aria-label="Pinterest" href="https://www.pinterest.com/search/pins/?q=РумТибет"><fa-icon [icon]="['fab', 'pinterest']" /></a>
-          <a aria-label="Skype" href="https://www.skype.com/"><fa-icon [icon]="['fab', 'skype']" /></a>
+          <a aria-label="Pinterest" href="https://www.pinterest.com/search/pins/?q=РумТибет"
+            ><fa-icon [icon]="['fab', 'pinterest']"
+          /></a>
+          <a aria-label="Skype" href="https://www.skype.com/"
+            ><fa-icon [icon]="['fab', 'skype']"
+          /></a>
         </div>
       </section>
 
@@ -40,7 +60,9 @@
         <h2>Наши услуги</h2>
         <ul class="footer-links">
           @for (service of services; track service) {
-            <li><a routerLink="/" fragment="programs">{{ service }}</a></li>
+            <li>
+              <a routerLink="/" fragment="programs">{{ service }}</a>
+            </li>
           }
         </ul>
       </section>
@@ -49,7 +71,9 @@
         <h2>Важно для путешествий</h2>
         <ul class="footer-links">
           @for (tip of tips; track tip) {
-            <li><a routerLink="/" fragment="blog">{{ tip }}</a></li>
+            <li>
+              <a routerLink="/" fragment="blog">{{ tip }}</a>
+            </li>
           }
         </ul>
       </section>
@@ -59,7 +83,11 @@
   <div class="footer-bottom">
     <div class="footer-bottom__inner">
       <span>ИП Константинопольский К.К., 2023</span>
-      <button type="button" class="text-button" (click)="messageService.showInfo('Политика обработки персональных данных пока недоступна.')">
+      <button
+        type="button"
+        class="text-button"
+        (click)="messageService.showInfo('Политика обработки персональных данных пока недоступна.')"
+      >
         Политика обработки персональных данных
       </button>
     </div>

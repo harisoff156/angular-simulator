@@ -13,7 +13,9 @@ import { GradientBorderDirective } from './gradient-border.directive';
   `,
 })
 class HostComponent {
+
   config = { delay: 300, colors: ['red', 'blue'], thickness: '4px' };
+
 }
 
 describe('Directives', () => {

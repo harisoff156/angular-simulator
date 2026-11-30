@@ -1,8 +1,11 @@
 import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BoldOnHoverDirective } from '../../directives/bold-on-hover.directive';
-import { GradientBorderDirective, GradientSettings } from '../../directives/gradient-border.directive';
-import { User } from '../../models/user';
+import {
+  GradientBorderDirective,
+  IGradientSettings,
+} from '../../directives/gradient-border.directive';
+import { IUser } from '../../models/user';
 
 @Component({
   selector: 'app-user-create',
@@ -11,10 +14,11 @@ import { User } from '../../models/user';
   styleUrl: './user-create.component.scss',
 })
 export class UserCreateComponent {
-  @Output() readonly userCreated = new EventEmitter<User>();
+
+  @Output() readonly userCreated = new EventEmitter<IUser>();
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
-  protected readonly inputGradient: GradientSettings = {
+  protected readonly inputGradient: IGradientSettings = {
     colors: ['#3b8f8c', '#d9a46d', '#aa5151'],
   };
 
@@ -22,12 +26,17 @@ export class UserCreateComponent {
     name: ['', Validators.maxLength(80)],
     username: ['', [Validators.maxLength(40), Validators.pattern(/^[\p{L}\p{N}_.-]+$/u)]],
     email: ['', [Validators.maxLength(254), Validators.email]],
-    phone: ['', [Validators.maxLength(30), Validators.pattern(/^\+?(?:[(). -]*\d){5,15}[(). -]*$/)]],
+    phone: [
+      '',
+      [Validators.maxLength(30), Validators.pattern(/^\+?(?:[(). -]*\d){5,15}[(). -]*$/)],
+    ],
     website: [
       '',
       [
         Validators.maxLength(200),
-        Validators.pattern(/^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i),
+        Validators.pattern(
+          /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d{1,5})?(?:[/?#][^\s]*)?$/i,
+        ),
       ],
     ],
     address: this.formBuilder.group({
@@ -55,7 +64,7 @@ export class UserCreateComponent {
 
     const formValue = this.userForm.getRawValue();
     const { lat, lng } = formValue.address.geo;
-    const user: User = {
+    const user: IUser = {
       ...formValue,
       id: Date.now(),
       address: {
@@ -67,4 +76,5 @@ export class UserCreateComponent {
     this.userCreated.emit(user);
     this.userForm.reset();
   }
+
 }

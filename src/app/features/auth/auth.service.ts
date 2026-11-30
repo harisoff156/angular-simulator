@@ -23,9 +23,10 @@ const TOKEN_LIFETIME_MINUTES = 30;
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+
   private readonly userSubject = new BehaviorSubject<IAuthUser | null>(null);
-  public readonly user$ = this.userSubject.asObservable();
-  public readonly isAuthenticated$ = this.user$.pipe(map((user) => user !== null));
+  readonly user$ = this.userSubject.asObservable();
+  readonly isAuthenticated$ = this.user$.pipe(map((user) => user !== null));
 
   private refreshRequest$: Observable<string> | null = null;
 
@@ -35,25 +36,25 @@ export class AuthService {
     private readonly router: Router,
   ) {}
 
-  public get user(): IAuthUser | null {
+  get user(): IAuthUser | null {
     return this.userSubject.value;
   }
 
-  public get isAuthenticated(): boolean {
+  get isAuthenticated(): boolean {
     return this.user !== null;
   }
 
-  public get accessToken(): string | null {
+  get accessToken(): string | null {
     return this.storage.getItem<string>(ACCESS_TOKEN_KEY);
   }
 
-  public get refreshToken(): string | null {
+  get refreshToken(): string | null {
     return this.storage.getItem<string>(REFRESH_TOKEN_KEY);
   }
 
-  public login(credentials: ILoginRequest): Observable<IAuthUser> {
+  login(credentials: ILoginRequest): Observable<IAuthUser> {
     return this.http
-      .post<IAuthLoginResponse>(`${AUTH_API_URL}/login`, {
+      .post<IAuthLoginResponse>(`${ AUTH_API_URL }/login`, {
         ...credentials,
         expiresInMins: TOKEN_LIFETIME_MINUTES,
       })
@@ -63,22 +64,20 @@ export class AuthService {
       );
   }
 
-  public restoreSession(): Observable<IAuthUser | null> {
+  restoreSession(): Observable<IAuthUser | null> {
     if (!this.accessToken) {
       return of(null);
     }
-    return this.loadCurrentUser().pipe(
-      catchError(() => of(null)),
-    );
+    return this.loadCurrentUser().pipe(catchError(() => of(null)));
   }
 
-  public refreshAccessToken(): Observable<string> {
+  refreshAccessToken(): Observable<string> {
     if (this.refreshRequest$) {
       return this.refreshRequest$;
     }
 
     this.refreshRequest$ = this.http
-      .post<IAuth>(`${AUTH_API_URL}/refresh`, {
+      .post<IAuth>(`${ AUTH_API_URL }/refresh`, {
         refreshToken: this.refreshToken,
         expiresInMins: TOKEN_LIFETIME_MINUTES,
       })
@@ -91,7 +90,7 @@ export class AuthService {
     return this.refreshRequest$;
   }
 
-  public logout(): void {
+  logout(): void {
     this.storage.removeItem(ACCESS_TOKEN_KEY);
     this.storage.removeItem(REFRESH_TOKEN_KEY);
     this.userSubject.next(null);
@@ -100,7 +99,7 @@ export class AuthService {
 
   private loadCurrentUser(): Observable<IAuthUser> {
     return this.http
-      .get<IAuthUser>(`${AUTH_API_URL}/me`)
+      .get<IAuthUser>(`${ AUTH_API_URL }/me`)
       .pipe(tap((user) => this.userSubject.next(user)));
   }
 
@@ -108,4 +107,5 @@ export class AuthService {
     this.storage.setItem(ACCESS_TOKEN_KEY, tokens.accessToken);
     this.storage.setItem(REFRESH_TOKEN_KEY, tokens.refreshToken);
   }
+
 }

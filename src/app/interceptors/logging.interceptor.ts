@@ -10,12 +10,16 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
     tap({
       next: (event) => {
         if (event instanceof HttpResponse) {
-          console.log(`[HTTP] ${req.method} ${req.urlWithParams} → ${event.status} за ${getDuration()} мс`);
+          console.log(
+            `[HTTP] ${ req.method } ${ req.urlWithParams } → ${ event.status } за ${ getDuration() } мс`,
+          );
         }
       },
       error: (error: unknown) => {
         const status = error instanceof HttpErrorResponse ? error.status : 'неизвестно';
-        console.error(`[HTTP] ${req.method} ${req.urlWithParams} → ошибка (статус ${status}) за ${getDuration()} мс`);
+        console.error(
+          `[HTTP] ${ req.method } ${ req.urlWithParams } → ошибка (статус ${ status }) за ${ getDuration() } мс`,
+        );
       },
     }),
   );

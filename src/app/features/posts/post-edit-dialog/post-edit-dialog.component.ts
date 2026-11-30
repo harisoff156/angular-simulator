@@ -15,6 +15,7 @@ import { PostService } from '../post.service';
   styleUrl: './post-edit-dialog.component.scss',
 })
 export class PostEditDialogComponent {
+
   private readonly post: IPost;
 
   protected readonly form;
@@ -43,7 +44,10 @@ export class PostEditDialogComponent {
     const { title, tags, views } = this.form.getRawValue();
     const changes = {
       title: title.trim(),
-      tags: tags.split(',').map((tag) => tag.trim()).filter((tag) => tag !== ''),
+      tags: tags
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter((tag) => tag !== ''),
       views,
     };
 
@@ -57,4 +61,5 @@ export class PostEditDialogComponent {
   protected cancel(): void {
     this.dialogRef.close();
   }
+
 }

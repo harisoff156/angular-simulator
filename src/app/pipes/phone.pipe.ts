@@ -4,6 +4,7 @@ export type PhoneMode = 'compact' | 'international' | 'national' | 'masked';
 
 @Pipe({ name: 'phone' })
 export class PhonePipe implements PipeTransform {
+
   private readonly nationalLength = 10;
   private readonly groupSizes = [3, 3, 2, 2];
 
@@ -22,11 +23,11 @@ export class PhonePipe implements PipeTransform {
     const nationalPart = digits.slice(-this.nationalLength);
     const countryCode = digits.slice(0, digits.length - nationalPart.length);
     const groups = this.makeGroups(nationalPart);
-    const countryPrefix = countryCode ? `+${countryCode} ` : '';
+    const countryPrefix = countryCode ? `+${ countryCode } ` : '';
 
     switch (mode) {
       case 'compact':
-        return `+${digits}`;
+        return `+${ digits }`;
       case 'national':
         return groups.join(' ');
       case 'masked':
@@ -57,4 +58,5 @@ export class PhonePipe implements PipeTransform {
       index === 0 || index === groups.length - 1 ? group : '*'.repeat(group.length),
     );
   }
+
 }

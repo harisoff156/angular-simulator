@@ -13,6 +13,7 @@ import { AuthService } from '../auth.service';
   styleUrl: './login.component.scss',
 })
 export class LoginComponent implements OnInit {
+
   protected readonly form;
   protected errorText = '';
   protected isSubmitting = false;
@@ -28,7 +29,7 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  public ngOnInit(): void {
+  ngOnInit(): void {
     if (this.authService.isAuthenticated) {
       this.router.navigate(['/']);
     }
@@ -56,4 +57,5 @@ export class LoginComponent implements OnInit {
       },
     });
   }
+
 }

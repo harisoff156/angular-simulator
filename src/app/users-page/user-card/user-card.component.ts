@@ -1,7 +1,7 @@
 import { UpperCasePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { BoldOnHoverDirective } from '../../directives/bold-on-hover.directive';
-import { User } from '../../models/user';
+import { IUser } from '../../models/user';
 import { PhonePipe } from '../../pipes/phone.pipe';
 
 @Component({
@@ -11,6 +11,8 @@ import { PhonePipe } from '../../pipes/phone.pipe';
   styleUrl: './user-card.component.scss',
 })
 export class UserCardComponent {
-  @Input({ required: true }) user!: User;
+
+  @Input({ required: true }) user!: IUser;
   @Output() readonly userDeleted = new EventEmitter<number>();
+
 }

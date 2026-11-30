@@ -10,6 +10,7 @@ import { MessageService } from '../services/message.service';
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
+
   protected readonly services = [
     'Прогулки в горы летом',
     'Зимние походы в горы',
@@ -32,4 +33,5 @@ export class FooterComponent {
     event.preventDefault();
     this.messageService.showInfo('Рассылка пока недоступна.');
   }
+
 }

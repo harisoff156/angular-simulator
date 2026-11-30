@@ -8,8 +8,10 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './hero.component.scss',
 })
 export class HeroComponent {
+
   protected location = '';
   protected hikeDate = '';
   protected participants = '';
   protected liveText = '';
+
 }

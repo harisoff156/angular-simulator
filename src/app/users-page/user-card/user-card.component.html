@@ -26,7 +26,8 @@
       <a
         [id]="'user-website-' + user.id"
         [href]="website.includes('://') ? website : 'https://' + website"
-      >{{ website }}</a>
+        >{{ website }}</a
+      >
     } @else {
       Неизвестно
     }

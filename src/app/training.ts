@@ -1,11 +1,8 @@
-
 type TStatus = 'loading' | 'success' | 'error';
 let st4tus: TStatus = 'loading';
 
 type TTextFormat = 'uppercase' | 'lowercase' | 'capitalize';
 let textFormat: TTextFormat = 'uppercase';
-
-
 
 interface IUser {
   id: number;
@@ -19,7 +16,6 @@ interface ISubscriber extends IUser {
   likes: number;
   subscribes: number;
 }
-
 
 function sum(a: number, b: number): number {
   return a + b;
@@ -43,36 +39,31 @@ function formatText(str: string, format: TTextFormat): string {
 }
 
 function removeCharacter(str: string, charToRemove: string): string {
-  return str.replaceAll(charToRemove, "");
+  return str.replaceAll(charToRemove, '');
 }
-
-
 
 const users: IUser[] = [
   {
     id: 1,
-    name: "Алексей",
+    name: 'Алексей',
     age: 28,
     phone: 79991112233,
-    adress: "Москва, ул. Ленина, д. 5"
+    adress: 'Москва, ул. Ленина, д. 5',
   },
   {
     id: 2,
-    name: "Мария",
+    name: 'Мария',
     age: 17,
-    phone: 79994445566
+    phone: 79994445566,
   },
   {
     id: 3,
-    name: "Иван",
+    name: 'Иван',
     age: 31,
     phone: 79997778899,
-    adress: "Санкт-Петербург, Невский пр., д. 12"
-  }
+    adress: 'Санкт-Петербург, Невский пр., д. 12',
+  },
 ];
 
-const adults = users.filter(user => user.age >= 18);
+const adults = users.filter((user) => user.age >= 18);
 console.log(adults);
-
-
-

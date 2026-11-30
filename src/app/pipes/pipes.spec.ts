@@ -4,7 +4,8 @@ import { PluralPipe } from './plural.pipe';
 
 describe('PluralPipe', () => {
   const pipe = new PluralPipe();
-  const plural = (value: number | string) => pipe.transform(value, 'элемент', 'элемента', 'элементов');
+  const plural = (value: number | string) =>
+    pipe.transform(value, 'элемент', 'элемента', 'элементов');
 
   it('picks the right form for numbers', () => {
     expect(plural(0)).toBe('элементов');

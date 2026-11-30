@@ -2,8 +2,14 @@ import { MessageService } from './message.service';
 
 describe('MessageService', () => {
   let service: MessageService;
-  beforeEach(() => { vi.useFakeTimers(); service = new MessageService(); });
-  afterEach(() => { service.ngOnDestroy(); vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+    service = new MessageService();
+  });
+  afterEach(() => {
+    service.ngOnDestroy();
+    vi.useRealTimers();
+  });
 
   it('adds unique messages newest first and removes each after five seconds', () => {
     service.showInfo('first');

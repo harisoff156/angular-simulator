@@ -13,16 +13,26 @@ import { IAuthUser } from '../features/auth/models/auth';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, AsyncPipe, FormsModule, FaIconComponent, SelectButton, ToggleSwitch],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    AsyncPipe,
+    FormsModule,
+    FaIconComponent,
+    SelectButton,
+    ToggleSwitch,
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+
   protected readonly links = [
     { label: 'Главная', path: '/', adminOnly: false },
     { label: 'Пользователи', path: '/users', adminOnly: true },
     { label: 'Посты', path: '/posts', adminOnly: true },
   ];
+
   protected readonly adminRole = ADMIN_ROLE;
   protected readonly activeLinkOptions: IsActiveMatchOptions = {
     paths: 'exact',
@@ -41,6 +51,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     { label: 'Lara', value: 'lara' },
     { label: 'Nora', value: 'nora' },
   ];
+
   protected readonly theme$: Observable<ThemeName>;
   protected readonly isDark$: Observable<boolean>;
   protected readonly user$: Observable<IAuthUser | null>;
@@ -56,13 +67,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isDark$ = this.themeService.mode$.pipe(map((mode) => mode === 'dark'));
   }
 
-  public ngOnInit(): void {
+  ngOnInit(): void {
     this.timerId = window.setInterval(() => {
       this.currentDate = new Date().toLocaleString('ru-RU');
     }, 1000);
   }
 
-  public ngOnDestroy(): void {
+  ngOnDestroy(): void {
     window.clearInterval(this.timerId);
   }
 
@@ -94,4 +105,5 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected toggleWidget(): void {
     this.isTimerVisible = !this.isTimerVisible;
   }
+
 }

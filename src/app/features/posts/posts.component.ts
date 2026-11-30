@@ -18,6 +18,7 @@ import { PostService } from './post.service';
   styleUrl: './posts.component.scss',
 })
 export class PostsComponent {
+
   protected first = 0;
   protected rows = 10;
   protected totalRecords = 0;
@@ -127,4 +128,5 @@ export class PostsComponent {
       userId: 0,
     }));
   }
+
 }
