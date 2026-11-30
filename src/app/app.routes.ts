@@ -1,10 +1,24 @@
 import { Routes } from '@angular/router';
-import { HomePageComponent } from './home-page/home-page.component';
-import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
-import { UsersComponent } from './users-page/users-page.component';
 
+// Каждый роут грузится лениво: код страницы попадает в отдельный chunk
+// и скачивается только при переходе на этот адрес.
 export const routes: Routes = [
-  { path: '', component: HomePageComponent, pathMatch: 'full', title: 'Главная · РумТибет' },
-  { path: 'users', component: UsersComponent, title: 'Пользователи · РумТибет' },
-  { path: '**', component: NotFoundPageComponent, title: 'Страница не найдена · РумТибет' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'Главная · РумТибет',
+    loadComponent: () =>
+      import('./home-page/home-page.component').then((m) => m.HomePageComponent),
+  },
+  {
+    path: 'users',
+    title: 'Пользователи · РумТибет',
+    loadChildren: () => import('./users-page/users.routes').then((m) => m.USERS_ROUTES),
+  },
+  {
+    path: '**',
+    title: 'Страница не найдена · РумТибет',
+    loadComponent: () =>
+      import('./not-found-page/not-found-page.component').then((m) => m.NotFoundPageComponent),
+  },
 ];
