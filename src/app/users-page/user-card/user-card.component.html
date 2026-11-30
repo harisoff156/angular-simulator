@@ -1,6 +1,6 @@
 <header class="user-card__header">
   <div>
-    <h2>{{ user.name.trim() || 'Неизвестно' }}</h2>
+    <h2>{{ user.name.trim() || 'Неизвестно' | uppercase }}</h2>
     <p class="user-card__username">
       {{ user.username.trim() ? '@' + user.username.trim() : 'Неизвестно' }}
     </p>
@@ -19,7 +19,7 @@
     }
   </dd>
   <dt>Телефон:</dt>
-  <dd>{{ user.phone.trim() || 'Неизвестно' }}</dd>
+  <dd>{{ (user.phone | phone: 'international') || 'Неизвестно' }}</dd>
   <dt>Веб-сайт:</dt>
   <dd>
     @if (user.website.trim(); as website) {
@@ -64,6 +64,11 @@
   <dd>{{ user.company.bs.trim() || 'Неизвестно' }}</dd>
 </dl>
 
-<button type="button" [id]="'delete-user-' + user.id" (click)="userDeleted.emit(user.id)">
+<button
+  appBoldOnHover
+  type="button"
+  [id]="'delete-user-' + user.id"
+  (click)="userDeleted.emit(user.id)"
+>
   Удалить пользователя
 </button>

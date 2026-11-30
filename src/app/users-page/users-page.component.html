@@ -14,11 +14,20 @@
         <app-users-filter (filterChanged)="setNameFilter($event)" />
 
         @if (filteredUsers$ | async; as users) {
+          <p class="users-page__count" id="users-count" aria-live="polite">
+            Сейчас отображается: {{ users.length }}
+            {{ users.length | plural: 'пользователь' : 'пользователя' : 'пользователей' }}
+          </p>
+
           @if (users.length) {
             <ul class="user-cards" role="list">
               @for (user of users; track user.id) {
                 <li>
-                  <app-user-card [user]="user" (userDeleted)="removeUser($event)" />
+                  <app-user-card
+                    appGradientBorder
+                    [user]="user"
+                    (userDeleted)="removeUser($event)"
+                  />
                 </li>
               }
             </ul>

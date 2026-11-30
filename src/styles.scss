@@ -61,6 +61,27 @@ app-root:has(app-home-page) > app-header {
   --header-background: rgba(37, 47, 55, 0.72);
 }
 
+// Анимация для GradientBorderDirective: градиент плавно «ездит» под границей
+@keyframes gradient-border-move {
+  from {
+    background-position: 0 0, 0% 50%;
+  }
+
+  to {
+    background-position: 0 0, 100% 50%;
+  }
+}
+
+.gradient-border-active {
+  animation: gradient-border-move 3s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-border-active {
+    animation: none;
+  }
+}
+
 .content-page {
   max-width: 1228px;
   min-height: 320px;

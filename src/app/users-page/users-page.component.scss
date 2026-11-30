@@ -36,6 +36,12 @@
   list-style: none;
 }
 
+.users-page__count {
+  margin: 0 0 16px;
+  color: var(--p-text-muted-color);
+  font-weight: 700;
+}
+
 .users-page__empty {
   width: fit-content;
   margin: 0;
