@@ -18,6 +18,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected readonly links = [
     { label: 'Главная', path: '/' },
     { label: 'Пользователи', path: '/users' },
+    { label: 'Посты', path: '/posts' },
   ];
   protected readonly activeLinkOptions: IsActiveMatchOptions = {
     paths: 'exact',

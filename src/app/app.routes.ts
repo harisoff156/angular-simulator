@@ -14,6 +14,10 @@ export const routes: Routes = [
     loadChildren: () => import('./users-page/users.routes').then((m) => m.USERS_ROUTES),
   },
   {
+    path: 'posts',
+    loadChildren: () => import('./features/posts/posts.routes').then((m) => m.POSTS_ROUTES),
+  },
+  {
     path: '**',
     title: 'Страница не найдена · РумТибет',
     loadComponent: () =>
