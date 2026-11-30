@@ -19,17 +19,14 @@ export const AUTH_API_URL = 'https://dummyjson.com/auth';
 
 const ACCESS_TOKEN_KEY = 'accessToken';
 const REFRESH_TOKEN_KEY = 'refreshToken';
-// Токен живёт 30 минут, потом interceptor обновит его через refresh.
 const TOKEN_LIFETIME_MINUTES = 30;
 
-// Единственный источник истины по состоянию авторизации.
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly userSubject = new BehaviorSubject<IAuthUser | null>(null);
   public readonly user$ = this.userSubject.asObservable();
   public readonly isAuthenticated$ = this.user$.pipe(map((user) => user !== null));
 
-  // Пока идёт обновление токена, все запросы ждут один и тот же результат.
   private refreshRequest$: Observable<string> | null = null;
 
   constructor(
@@ -54,7 +51,6 @@ export class AuthService {
     return this.storage.getItem<string>(REFRESH_TOKEN_KEY);
   }
 
-  // Логин: получаем токены, сохраняем их и сразу запрашиваем пользователя.
   public login(credentials: ILoginRequest): Observable<IAuthUser> {
     return this.http
       .post<IAuthLoginResponse>(`${AUTH_API_URL}/login`, {
@@ -67,18 +63,15 @@ export class AuthService {
       );
   }
 
-  // Вызывается при старте приложения: после обновления страницы вход не теряется.
   public restoreSession(): Observable<IAuthUser | null> {
     if (!this.accessToken) {
       return of(null);
     }
     return this.loadCurrentUser().pipe(
-      // Если токен не подошёл и обновить его не удалось, interceptor уже вышел из аккаунта.
       catchError(() => of(null)),
     );
   }
 
-  // Обновляет токены по refresh token и отдаёт новый access token.
   public refreshAccessToken(): Observable<string> {
     if (this.refreshRequest$) {
       return this.refreshRequest$;

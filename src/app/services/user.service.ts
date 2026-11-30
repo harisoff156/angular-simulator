@@ -45,10 +45,8 @@ export class UserService {
         return of(savedUsers);
       }
 
-      // Глобальный лоадер показывает loaderInterceptor.
       return this.userApi.getUsers().pipe(
         tap((users) => this.setUsers(users)),
-        // Сообщение об ошибке сервера показывает errorInterceptor, здесь только запасное значение.
         catchError(() => of(this.usersSubject.value)),
       );
     });

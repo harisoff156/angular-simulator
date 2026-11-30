@@ -4,15 +4,12 @@ import { Observable } from 'rxjs';
 import { SKIP_LOADER } from '../../interceptors/loader.interceptor';
 import { IPost, IPostCreate, IPostEdit, IPostResponse } from './models/post';
 
-// Единственное место, где feature posts обращается к HttpClient.
 @Injectable({ providedIn: 'root' })
 export class PostApiService {
   private readonly postsUrl = 'https://dummyjson.com/posts';
 
   constructor(private readonly http: HttpClient) {}
 
-  // Пагинация через API: skip — сколько записей пропустить, limit — сколько вернуть.
-  // Для списка есть skeleton, поэтому глобальный лоадер отключён.
   public getPosts(limit: number, skip: number): Observable<IPostResponse> {
     return this.http.get<IPostResponse>(this.postsUrl, {
       params: { limit, skip },

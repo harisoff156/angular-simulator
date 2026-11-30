@@ -29,7 +29,6 @@ export class LoginComponent implements OnInit {
   }
 
   public ngOnInit(): void {
-    // Уже вошли — страница входа не нужна.
     if (this.authService.isAuthenticated) {
       this.router.navigate(['/']);
     }
@@ -47,7 +46,6 @@ export class LoginComponent implements OnInit {
       next: () => this.router.navigate(['/']),
       error: (error: unknown) => {
         this.isSubmitting = false;
-        // Ошибки сервера (5xx) показывает errorInterceptor, здесь — ошибки входа.
         if (error instanceof HttpErrorResponse && error.status >= 500) {
           return;
         }

@@ -5,8 +5,6 @@ import { AuthService } from './auth.service';
 
 export const ADMIN_ROLE = 'admin';
 
-// Пускает только администратора, остальных возвращает на главную.
-// Работает после authGuard: к этому моменту пользователь уже вошёл.
 export const adminGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const messageService = inject(MessageService);

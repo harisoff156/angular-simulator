@@ -13,7 +13,6 @@ export interface IPost {
   userId: number;
 }
 
-// Ответ API на запрос списка постов (с параметрами пагинации).
 export interface IPostResponse {
   posts: IPost[];
   total: number;
@@ -21,8 +20,6 @@ export interface IPostResponse {
   limit: number;
 }
 
-// Данные для создания поста: id выдаёт сервер.
 export type IPostCreate = Omit<IPost, 'id'>;
 
-// Поля, которые можно менять в модалке редактирования.
 export type IPostEdit = Pick<IPost, 'title' | 'tags' | 'views'>;

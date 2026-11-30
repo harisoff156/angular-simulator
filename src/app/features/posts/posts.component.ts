@@ -18,14 +18,12 @@ import { PostService } from './post.service';
   styleUrl: './posts.component.scss',
 })
 export class PostsComponent {
-  // Состояние пагинации хранится в компоненте.
   protected first = 0;
   protected rows = 10;
   protected totalRecords = 0;
   protected readonly rowsPerPageOptions = [10, 20, 50];
 
   protected loading = true;
-  // Что показывает таблица: пустые заглушки во время загрузки или посты.
   protected tableRows: IPost[] = this.createPlaceholders();
   protected selectedPost: IPost | null = null;
 
@@ -42,7 +40,6 @@ export class PostsComponent {
     private readonly destroyRef: DestroyRef,
   ) {}
 
-  // Таблица вызывает метод при первом показе и при каждой смене страницы или размера.
   protected loadPosts(event: TableLazyLoadEvent): void {
     this.first = event.first ?? 0;
     this.rows = event.rows ?? this.rows;
@@ -104,7 +101,6 @@ export class PostsComponent {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          // Сервер не хранит изменения, поэтому убираем строку из списка сами.
           this.tableRows = this.tableRows.filter((row) => row.id !== post.id);
           this.totalRecords = Math.max(0, this.totalRecords - 1);
           this.postService.showSuccess('Пост удалён');
@@ -120,7 +116,6 @@ export class PostsComponent {
     );
   }
 
-  // Пустые строки нужны, чтобы таблица нарисовала столько skeleton-строк, сколько записей на странице.
   private createPlaceholders(): IPost[] {
     return Array.from({ length: this.rows }, (_, index) => ({
       id: -(index + 1),

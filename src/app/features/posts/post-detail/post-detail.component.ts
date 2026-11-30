@@ -12,7 +12,6 @@ import { IPost } from '../models/post';
   styleUrl: './post-detail.component.scss',
 })
 export class PostDetailComponent {
-  // Пост уже загружен резолвером, компонент запросов не делает.
   protected readonly post: IPost;
 
   constructor(route: ActivatedRoute) {

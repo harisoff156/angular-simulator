@@ -6,8 +6,6 @@ import { MessageService } from '../../services/message.service';
 import { PostEditDialogComponent } from './post-edit-dialog/post-edit-dialog.component';
 import { IPost } from './models/post';
 
-// Логика feature posts, не связанная с HTTP: модалка и сообщения об ошибках.
-// Сервис подключён в providers роутов posts, чтобы видеть DialogService.
 @Injectable()
 export class PostService {
   constructor(
@@ -15,7 +13,6 @@ export class PostService {
     private readonly messageService: MessageService,
   ) {}
 
-  // Открывает модалку и отдаёт обновлённый пост, когда её закрыли после сохранения.
   public openEditDialog(post: IPost): Observable<IPost | undefined> {
     const ref = this.dialogService.open(PostEditDialogComponent, {
       header: 'Редактирование поста',
@@ -28,7 +25,6 @@ export class PostService {
     return ref ? (ref.onClose as Observable<IPost | undefined>) : EMPTY;
   }
 
-  // Серверные ошибки (5xx) уже показал errorInterceptor, остальные показываем здесь.
   public showRequestError(error: unknown, text: string): void {
     if (error instanceof HttpErrorResponse && error.status >= 500) {
       return;

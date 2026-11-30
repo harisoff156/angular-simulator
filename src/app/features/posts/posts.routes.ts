@@ -6,7 +6,6 @@ import { PostService } from './post.service';
 export const POSTS_ROUTES: Routes = [
   {
     path: '',
-    // Сервисы feature живут только вместе с её роутами.
     providers: [DialogService, PostService],
     children: [
       {
@@ -14,7 +13,6 @@ export const POSTS_ROUTES: Routes = [
         title: 'Посты · РумТибет',
         loadComponent: () => import('./posts.component').then((m) => m.PostsComponent),
       },
-      // Роут create стоит выше :id, иначе слово «create» будет принято за id.
       {
         path: 'create',
         title: 'Новый пост · РумТибет',

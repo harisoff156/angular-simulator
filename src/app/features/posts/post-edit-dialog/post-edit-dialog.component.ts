@@ -17,7 +17,6 @@ import { PostService } from '../post.service';
 export class PostEditDialogComponent {
   private readonly post: IPost;
 
-  // Редактируются только поля из таблицы: title, tags, views.
   protected readonly form;
 
   constructor(
@@ -49,7 +48,6 @@ export class PostEditDialogComponent {
     };
 
     this.postApi.updatePost(this.post.id, changes).subscribe({
-      // Отдаём результат тому, кто открыл модалку.
       next: (updatedPost) => this.dialogRef.close(updatedPost),
       error: (error: unknown) =>
         this.postService.showRequestError(error, 'Не удалось сохранить пост'),

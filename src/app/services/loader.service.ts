@@ -6,7 +6,6 @@ export class LoaderService {
   private readonly loadingSubject = new BehaviorSubject(false);
   public readonly isLoading$ = this.loadingSubject.asObservable();
 
-  // Запросов может быть несколько одновременно, поэтому считаем активные.
   private activeCount = 0;
 
   public showLoader(): void {

@@ -27,7 +27,6 @@ export const appConfig: ApplicationConfig = {
     })),
     provideZoneChangeDetection(),
     provideHttpClient(withInterceptors([authInterceptor, loggingInterceptor, errorInterceptor, loaderInterceptor])),
-    // До первого перехода восстанавливаем вход по сохранённому токену (запрос auth/me).
     provideAppInitializer(() => firstValueFrom(inject(AuthService).restoreSession())),
     providePrimeNG({
       theme: {

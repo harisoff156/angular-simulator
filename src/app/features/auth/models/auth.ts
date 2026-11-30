@@ -1,4 +1,3 @@
-// Текущий пользователь (ответ /auth/me). Поле role нужно для AdminGuard в 25.4.
 export interface IAuthUser {
   id: number;
   username: string;
@@ -14,7 +13,6 @@ export interface ILoginRequest {
   password: string;
 }
 
-// Ответ /auth/login: два токена и данные пользователя.
 export interface IAuth {
   accessToken: string;
   refreshToken: string;

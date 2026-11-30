@@ -77,7 +77,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   protected changeTheme(theme: ThemeName | null): void {
-    // SelectButton отдаёт null при повторном клике по выбранной теме — игнорируем.
     if (theme) {
       this.themeService.setTheme(theme);
     }

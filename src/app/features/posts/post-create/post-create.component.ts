@@ -16,7 +16,6 @@ import { PostService } from '../post.service';
   styleUrl: './post-create.component.scss',
 })
 export class PostCreateComponent {
-  // В форме есть все поля поста, кроме id.
   protected readonly form;
 
   protected isSaving = false;
@@ -58,10 +57,8 @@ export class PostCreateComponent {
     this.postApi.createPost(post).subscribe({
       next: () => {
         this.postService.showSuccess('Пост создан');
-        // Редирект только после успешного ответа.
         this.router.navigate(['/posts']);
       },
-      // При ошибке остаёмся на форме, чтобы ничего не потерять.
       error: (error: unknown) => {
         this.isSaving = false;
         this.postService.showRequestError(error, 'Не удалось создать пост');

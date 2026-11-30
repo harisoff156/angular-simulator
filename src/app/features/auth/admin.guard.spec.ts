@@ -33,7 +33,6 @@ describe('adminGuard', () => {
     vi.restoreAllMocks();
   });
 
-  // Пользователя кладём тем же путём, что и приложение: токен и ответ /auth/me.
   const setUser = (user: IAuthUser | null): void => {
     const auth = TestBed.inject(AuthService);
     if (user === null) {

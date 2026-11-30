@@ -5,7 +5,6 @@ import { AUTH_API_URL, AuthService } from './auth.service';
 
 const API_HOST = 'https://dummyjson.com';
 
-// Токен отправляем только на наш API, чужие сайты его не получат.
 const addToken = (req: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> => {
   if (!token || !req.url.startsWith(API_HOST)) {
     return req;
@@ -16,7 +15,6 @@ const addToken = (req: HttpRequest<unknown>, token: string | null): HttpRequest<
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
 
-  // Логин и обновление токена идут без заголовка, иначе возможен бесконечный цикл.
   if (req.url === `${AUTH_API_URL}/login` || req.url === `${AUTH_API_URL}/refresh`) {
     return next(req);
   }
@@ -28,10 +26,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      // 401: пробуем обновить токен и повторить исходный запрос.
       return authService.refreshAccessToken().pipe(
         catchError((refreshError: unknown) => {
-          // Обновить не удалось: выходим из аккаунта и отправляем на /login.
           authService.logout();
           return throwError(() => refreshError);
         }),
