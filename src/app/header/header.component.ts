@@ -1,10 +1,11 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { AsyncPipe, DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { SelectButton } from 'primeng/selectbutton';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { map, Observable } from 'rxjs';
+import { APP_CONFIG, IAppConfig } from '../config/app-config';
 import { ColorMode, ThemeName, ThemeService } from '../services/theme.service';
 import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { ADMIN_ROLE } from '../features/auth/admin.guard';
@@ -17,6 +18,8 @@ import { IAuthUser } from '../features/auth/models/auth';
     RouterLink,
     RouterLinkActive,
     AsyncPipe,
+    DatePipe,
+    UpperCasePipe,
     FormsModule,
     FaIconComponent,
     SelectButton,
@@ -41,8 +44,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
     fragment: 'ignored',
   };
 
-  protected readonly companyName = 'РУМТИБЕТ';
-  protected currentDate = new Date().toLocaleString('ru-RU');
+  protected readonly companyName: string;
+  protected readonly isThemingEnabled: boolean;
+  protected currentDate = new Date();
   protected clickCount = 0;
   protected isTimerVisible = true;
 
@@ -55,21 +59,26 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected readonly theme$: Observable<ThemeName>;
   protected readonly isDark$: Observable<boolean>;
   protected readonly user$: Observable<IAuthUser | null>;
+  protected readonly lastLoginDate$: Observable<string | null>;
 
   private timerId: number | undefined;
 
   constructor(
     private readonly themeService: ThemeService,
     private readonly authService: AuthService,
+    @Inject(APP_CONFIG) config: IAppConfig,
   ) {
+    this.companyName = config.companyName;
+    this.isThemingEnabled = config.enableTheming;
     this.user$ = this.authService.user$;
+    this.lastLoginDate$ = this.authService.lastLoginDate$;
     this.theme$ = this.themeService.theme$;
     this.isDark$ = this.themeService.mode$.pipe(map((mode) => mode === 'dark'));
   }
 
   ngOnInit(): void {
     this.timerId = window.setInterval(() => {
-      this.currentDate = new Date().toLocaleString('ru-RU');
+      this.currentDate = new Date();
     }, 1000);
   }
 

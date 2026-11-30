@@ -1,10 +1,11 @@
+import { APP_CONFIG_VALUE } from '../config/app-config';
 import { MessageService } from './message.service';
 
 describe('MessageService', () => {
   let service: MessageService;
   beforeEach(() => {
     vi.useFakeTimers();
-    service = new MessageService();
+    service = new MessageService(APP_CONFIG_VALUE);
   });
   afterEach(() => {
     service.ngOnDestroy();
@@ -27,6 +28,15 @@ describe('MessageService', () => {
     service.showWarn('close me');
     service.closeMessage(service.messages[0].id);
     expect(service.messages).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('does not show messages when notifications are disabled', () => {
+    const quietService = new MessageService({ ...APP_CONFIG_VALUE, enableNotifications: false });
+
+    quietService.showError('hidden');
+
+    expect(quietService.messages).toEqual([]);
     expect(vi.getTimerCount()).toBe(0);
   });
 });

@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { usePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { APP_CONFIG, IAppConfig } from '../config/app-config';
 import { StorageService } from './storage.service';
 
 export type ThemeName = 'aura' | 'lara' | 'nora';
@@ -26,7 +27,10 @@ export class ThemeService {
   readonly theme$: Observable<ThemeName>;
   readonly mode$: Observable<ColorMode>;
 
-  constructor(private readonly storage: StorageService) {
+  constructor(
+    private readonly storage: StorageService,
+    @Inject(APP_CONFIG) private readonly config: IAppConfig,
+  ) {
     this.themeSubject = new BehaviorSubject<ThemeName>(this.readTheme());
     this.modeSubject = new BehaviorSubject<ColorMode>(this.readMode());
     this.theme$ = this.themeSubject.asObservable();
@@ -34,21 +38,29 @@ export class ThemeService {
 
     this.theme$.subscribe((theme) => {
       usePreset(PRESETS[theme]);
-      this.storage.setItem(THEME_KEY, theme);
+      if (this.config.enableTheming) {
+        this.storage.setItem(THEME_KEY, theme);
+      }
     });
 
     this.mode$.subscribe((mode) => {
       document.documentElement.classList.toggle(DARK_CLASS, mode === 'dark');
-      this.storage.setItem(MODE_KEY, mode);
+      if (this.config.enableTheming) {
+        this.storage.setItem(MODE_KEY, mode);
+      }
     });
   }
 
   setTheme(theme: ThemeName): void {
-    this.themeSubject.next(theme);
+    if (this.config.enableTheming) {
+      this.themeSubject.next(theme);
+    }
   }
 
   setMode(mode: ColorMode): void {
-    this.modeSubject.next(mode);
+    if (this.config.enableTheming) {
+      this.modeSubject.next(mode);
+    }
   }
 
   toggleMode(): void {
@@ -56,11 +68,17 @@ export class ThemeService {
   }
 
   private readTheme(): ThemeName {
+    if (!this.config.enableTheming) {
+      return DEFAULT_THEME;
+    }
     const saved = this.storage.getItem<string>(THEME_KEY);
     return saved === 'aura' || saved === 'lara' || saved === 'nora' ? saved : DEFAULT_THEME;
   }
 
   private readMode(): ColorMode {
+    if (!this.config.enableTheming) {
+      return DEFAULT_MODE;
+    }
     const saved = this.storage.getItem<string>(MODE_KEY);
     return saved === 'light' || saved === 'dark' ? saved : DEFAULT_MODE;
   }

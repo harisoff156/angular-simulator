@@ -1,5 +1,6 @@
-import { Injectable, OnDestroy } from '@angular/core';
+import { Inject, Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { APP_CONFIG, IAppConfig } from '../config/app-config';
 import { IMessage, MessageType } from '../models/message';
 
 @Injectable({ providedIn: 'root' })
@@ -10,6 +11,8 @@ export class MessageService implements OnDestroy {
 
   private timers = new Map<number, ReturnType<typeof setTimeout>>();
   private nextId = 0;
+
+  constructor(@Inject(APP_CONFIG) private readonly config: IAppConfig) {}
 
   get messages(): readonly IMessage[] {
     return this.messagesSubject.value;
@@ -47,6 +50,9 @@ export class MessageService implements OnDestroy {
   }
 
   private addMessage(text: string, type: MessageType): void {
+    if (!this.config.enableNotifications) {
+      return;
+    }
     const message: IMessage = { id: ++this.nextId, text, type };
     const timer = setTimeout(() => this.closeMessage(message.id), 5000);
     this.timers.set(message.id, timer);

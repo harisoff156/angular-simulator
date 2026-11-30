@@ -1,6 +1,7 @@
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { APP_CONFIG, APP_CONFIG_VALUE } from '../config/app-config';
 import { MessageService } from '../services/message.service';
 import { errorInterceptor } from './error.interceptor';
 import { loggingInterceptor } from './logging.interceptor';
@@ -13,6 +14,7 @@ describe('HTTP interceptors', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        { provide: APP_CONFIG, useValue: APP_CONFIG_VALUE },
         provideHttpClient(withInterceptors([loggingInterceptor, errorInterceptor])),
         provideHttpClientTesting(),
       ],
@@ -42,6 +44,26 @@ describe('HTTP interceptors', () => {
     expect(text).toContain('/api/items');
     expect(text).toContain('200');
     expect(text).toContain('мс');
+  });
+
+  it('does not log requests when logs are disabled', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: APP_CONFIG, useValue: { ...APP_CONFIG_VALUE, enableLogs: false } },
+        provideHttpClient(withInterceptors([loggingInterceptor])),
+        provideHttpClientTesting(),
+      ],
+    });
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const quietHttp = TestBed.inject(HttpClient);
+    const quietController = TestBed.inject(HttpTestingController);
+
+    quietHttp.get('/api/items').subscribe();
+    quietController.expectOne('/api/items').flush({ ok: true });
+
+    expect(log).not.toHaveBeenCalled();
+    quietController.verify();
   });
 
   it('logs an error and passes it to the subscriber', () => {

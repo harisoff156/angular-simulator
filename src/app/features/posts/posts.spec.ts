@@ -9,6 +9,7 @@ import {
 } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { firstValueFrom, isObservable, Observable } from 'rxjs';
+import { APP_CONFIG, APP_CONFIG_VALUE } from '../../config/app-config';
 import { loaderInterceptor } from '../../interceptors/loader.interceptor';
 import { LoaderService } from '../../services/loader.service';
 import { MessageService } from '../../services/message.service';
@@ -33,6 +34,7 @@ describe('posts feature', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        { provide: APP_CONFIG, useValue: APP_CONFIG_VALUE },
         provideHttpClient(withInterceptors([loaderInterceptor])),
         provideHttpClientTesting(),
         { provide: DialogService, useValue: {} },

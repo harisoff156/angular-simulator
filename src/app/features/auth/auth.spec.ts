@@ -2,6 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree } from '@angular/router';
+import { APP_CONFIG, APP_CONFIG_VALUE } from '../../config/app-config';
 import { StorageService } from '../../services/storage.service';
 import { authGuard } from './auth.guard';
 import { authInterceptor } from './auth.interceptor';
@@ -28,6 +29,7 @@ describe('auth feature', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
+        { provide: APP_CONFIG, useValue: { ...APP_CONFIG_VALUE, sessionTimeout: 45 } },
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
       ],
@@ -49,9 +51,14 @@ describe('auth feature', () => {
     let result: IAuthUser | undefined;
     auth.login({ username: 'emilys', password: 'pass' }).subscribe((value) => (result = value));
 
-    controller
-      .expectOne('https://dummyjson.com/auth/login')
-      .flush({ accessToken: 'access-1', refreshToken: 'refresh-1', id: 1, username: 'emilys' });
+    const loginRequest = controller.expectOne('https://dummyjson.com/auth/login');
+    expect(loginRequest.request.body.expiresInMins).toBe(45);
+    loginRequest.flush({
+      accessToken: 'access-1',
+      refreshToken: 'refresh-1',
+      id: 1,
+      username: 'emilys',
+    });
     const me = controller.expectOne('https://dummyjson.com/auth/me');
     expect(me.request.headers.get('Authorization')).toBe('Bearer access-1');
     me.flush(user);
@@ -59,6 +66,7 @@ describe('auth feature', () => {
     expect(result).toEqual(user);
     expect(auth.isAuthenticated).toBe(true);
     expect(TestBed.inject(StorageService).getItem('accessToken')).toBe('access-1');
+    expect(TestBed.inject(StorageService).getItem('lastLoginDate')).not.toBeNull();
   });
 
   it('logout clears tokens and user and goes to /login', () => {
@@ -126,6 +134,7 @@ describe('auth feature', () => {
 
     const refresh = controller.expectOne('https://dummyjson.com/auth/refresh');
     expect(refresh.request.body.refreshToken).toBe('refresh-old');
+    expect(refresh.request.body.expiresInMins).toBe(45);
     refresh.flush({ accessToken: 'new', refreshToken: 'refresh-new' });
 
     const retry = controller.expectOne('https://dummyjson.com/posts');

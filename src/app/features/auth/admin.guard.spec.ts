@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree } from '@angular/router';
+import { APP_CONFIG, APP_CONFIG_VALUE } from '../../config/app-config';
 import { MessageService } from '../../services/message.service';
 import { StorageService } from '../../services/storage.service';
 import { adminGuard } from './admin.guard';
@@ -22,7 +23,11 @@ describe('adminGuard', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        { provide: APP_CONFIG, useValue: APP_CONFIG_VALUE },
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     });
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
   });

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   BehaviorSubject,
@@ -12,6 +12,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
+import { APP_CONFIG, IAppConfig } from '../../config/app-config';
 import { StorageService } from '../../services/storage.service';
 import { IAuth, IAuthLoginResponse, IAuthUser, ILoginRequest } from './models/auth';
 
@@ -19,7 +20,7 @@ export const AUTH_API_URL = 'https://dummyjson.com/auth';
 
 const ACCESS_TOKEN_KEY = 'accessToken';
 const REFRESH_TOKEN_KEY = 'refreshToken';
-const TOKEN_LIFETIME_MINUTES = 30;
+const LAST_LOGIN_KEY = 'lastLoginDate';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -28,13 +29,22 @@ export class AuthService {
   readonly user$ = this.userSubject.asObservable();
   readonly isAuthenticated$ = this.user$.pipe(map((user) => user !== null));
 
+  private readonly lastLoginSubject: BehaviorSubject<string | null>;
+  readonly lastLoginDate$: Observable<string | null>;
+
   private refreshRequest$: Observable<string> | null = null;
 
   constructor(
     private readonly http: HttpClient,
     private readonly storage: StorageService,
     private readonly router: Router,
-  ) {}
+    @Inject(APP_CONFIG) private readonly config: IAppConfig,
+  ) {
+    this.lastLoginSubject = new BehaviorSubject<string | null>(
+      this.storage.getItem<string>(LAST_LOGIN_KEY),
+    );
+    this.lastLoginDate$ = this.lastLoginSubject.asObservable();
+  }
 
   get user(): IAuthUser | null {
     return this.userSubject.value;
@@ -56,10 +66,13 @@ export class AuthService {
     return this.http
       .post<IAuthLoginResponse>(`${ AUTH_API_URL }/login`, {
         ...credentials,
-        expiresInMins: TOKEN_LIFETIME_MINUTES,
+        expiresInMins: this.config.sessionTimeout,
       })
       .pipe(
-        tap((response) => this.saveTokens(response)),
+        tap((response) => {
+          this.saveTokens(response);
+          this.saveLastLoginDate();
+        }),
         switchMap(() => this.loadCurrentUser()),
       );
   }
@@ -79,7 +92,7 @@ export class AuthService {
     this.refreshRequest$ = this.http
       .post<IAuth>(`${ AUTH_API_URL }/refresh`, {
         refreshToken: this.refreshToken,
-        expiresInMins: TOKEN_LIFETIME_MINUTES,
+        expiresInMins: this.config.sessionTimeout,
       })
       .pipe(
         tap((response) => this.saveTokens(response)),
@@ -101,6 +114,12 @@ export class AuthService {
     return this.http
       .get<IAuthUser>(`${ AUTH_API_URL }/me`)
       .pipe(tap((user) => this.userSubject.next(user)));
+  }
+
+  private saveLastLoginDate(): void {
+    const date = new Date().toISOString();
+    this.storage.setItem(LAST_LOGIN_KEY, date);
+    this.lastLoginSubject.next(date);
   }
 
   private saveTokens(tokens: IAuth): void {

@@ -1,7 +1,13 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
+import { inject } from '@angular/core';
 import { tap } from 'rxjs';
+import { APP_CONFIG } from '../config/app-config';
 
 export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
+  if (!inject(APP_CONFIG).enableLogs) {
+    return next(req);
+  }
+
   const startTime = performance.now();
 
   const getDuration = (): number => Math.round(performance.now() - startTime);

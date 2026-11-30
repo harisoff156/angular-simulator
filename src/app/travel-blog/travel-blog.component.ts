@@ -1,7 +1,9 @@
+import { DatePipe } from '@angular/common';
 import { Component, output } from '@angular/core';
 
 @Component({
   selector: 'app-travel-blog',
+  imports: [DatePipe],
   templateUrl: './travel-blog.component.html',
   styleUrl: './travel-blog.component.scss',
 })
