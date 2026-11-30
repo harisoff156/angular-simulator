@@ -21,12 +21,17 @@ import Aura from '@primeuix/themes/aura';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({
-      anchorScrolling: 'enabled',
-      scrollPositionRestoration: 'enabled',
-    })),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled',
+      }),
+    ),
     provideZoneChangeDetection(),
-    provideHttpClient(withInterceptors([authInterceptor, loggingInterceptor, errorInterceptor, loaderInterceptor])),
+    provideHttpClient(
+      withInterceptors([authInterceptor, loggingInterceptor, errorInterceptor, loaderInterceptor]),
+    ),
     provideAppInitializer(() => firstValueFrom(inject(AuthService).restoreSession())),
     providePrimeNG({
       theme: {
@@ -34,5 +39,5 @@ export const appConfig: ApplicationConfig = {
         options: { darkModeSelector: '.app-dark' },
       },
     }),
-  ]
+  ],
 };

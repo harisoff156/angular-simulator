@@ -103,11 +103,13 @@ describe('auth feature', () => {
     http.get('https://dummyjson.com/posts').subscribe();
     http.get('https://jsonplaceholder.typicode.com/users').subscribe();
 
-    expect(controller.expectOne('https://dummyjson.com/posts').request.headers.get('Authorization')).toBe(
-      'Bearer secret',
-    );
     expect(
-      controller.expectOne('https://jsonplaceholder.typicode.com/users').request.headers.has('Authorization'),
+      controller.expectOne('https://dummyjson.com/posts').request.headers.get('Authorization'),
+    ).toBe('Bearer secret');
+    expect(
+      controller
+        .expectOne('https://jsonplaceholder.typicode.com/users')
+        .request.headers.has('Authorization'),
     ).toBe(false);
   });
 

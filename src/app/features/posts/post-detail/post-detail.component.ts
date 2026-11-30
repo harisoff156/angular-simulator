@@ -12,9 +12,11 @@ import { IPost } from '../models/post';
   styleUrl: './post-detail.component.scss',
 })
 export class PostDetailComponent {
+
   protected readonly post: IPost;
 
   constructor(route: ActivatedRoute) {
     this.post = route.snapshot.data['post'];
   }
+
 }

@@ -19,11 +19,12 @@ const PRESETS = { aura: Aura, lara: Lara, nora: Nora };
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
+
   private readonly themeSubject: BehaviorSubject<ThemeName>;
   private readonly modeSubject: BehaviorSubject<ColorMode>;
 
-  public readonly theme$: Observable<ThemeName>;
-  public readonly mode$: Observable<ColorMode>;
+  readonly theme$: Observable<ThemeName>;
+  readonly mode$: Observable<ColorMode>;
 
   constructor(private readonly storage: StorageService) {
     this.themeSubject = new BehaviorSubject<ThemeName>(this.readTheme());
@@ -42,15 +43,15 @@ export class ThemeService {
     });
   }
 
-  public setTheme(theme: ThemeName): void {
+  setTheme(theme: ThemeName): void {
     this.themeSubject.next(theme);
   }
 
-  public setMode(mode: ColorMode): void {
+  setMode(mode: ColorMode): void {
     this.modeSubject.next(mode);
   }
 
-  public toggleMode(): void {
+  toggleMode(): void {
     this.setMode(this.modeSubject.value === 'dark' ? 'light' : 'dark');
   }
 
@@ -63,4 +64,5 @@ export class ThemeService {
     const saved = this.storage.getItem<string>(MODE_KEY);
     return saved === 'light' || saved === 'dark' ? saved : DEFAULT_MODE;
   }
+
 }

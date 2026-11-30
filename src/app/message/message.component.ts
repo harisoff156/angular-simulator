@@ -9,5 +9,7 @@ import { MessageService } from '../services/message.service';
   styleUrl: './message.component.scss',
 })
 export class MessageComponent {
+
   constructor(protected readonly messageService: MessageService) {}
+
 }

@@ -2,6 +2,7 @@ import { Directive, HostBinding, HostListener } from '@angular/core';
 
 @Directive({ selector: '[appBoldOnHover]' })
 export class BoldOnHoverDirective {
+
   @HostBinding('style.font-weight') protected fontWeight: string | null = null;
 
   @HostListener('mouseenter')
@@ -13,4 +14,5 @@ export class BoldOnHoverDirective {
   protected onMouseLeave(): void {
     this.fontWeight = null;
   }
+
 }

@@ -1,5 +1,10 @@
 <section class="post-detail">
-  <p-button label="К списку постов" icon="pi pi-arrow-left" severity="secondary" routerLink="/posts" />
+  <p-button
+    label="К списку постов"
+    icon="pi pi-arrow-left"
+    severity="secondary"
+    routerLink="/posts"
+  />
 
   <p-card [header]="post.title" [subheader]="'Пост №' + post.id + ' · автор №' + post.userId">
     <p class="post-detail__body">{{ post.body }}</p>
@@ -11,9 +16,18 @@
     </div>
 
     <dl class="post-detail__stats">
-      <div><dt>Просмотры</dt><dd>{{ post.views }}</dd></div>
-      <div><dt>Лайки</dt><dd>{{ post.reactions.likes }}</dd></div>
-      <div><dt>Дизлайки</dt><dd>{{ post.reactions.dislikes }}</dd></div>
+      <div>
+        <dt>Просмотры</dt>
+        <dd>{{ post.views }}</dd>
+      </div>
+      <div>
+        <dt>Лайки</dt>
+        <dd>{{ post.reactions.likes }}</dd>
+      </div>
+      <div>
+        <dt>Дизлайки</dt>
+        <dd>{{ post.reactions.dislikes }}</dd>
+      </div>
     </dl>
   </p-card>
 </section>

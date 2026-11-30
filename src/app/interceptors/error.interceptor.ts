@@ -9,7 +9,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse && error.status >= 500) {
-        messageService.showError(`Ошибка сервера (${error.status}). Попробуйте повторить позже.`);
+        messageService.showError(`Ошибка сервера (${ error.status }). Попробуйте повторить позже.`);
       }
       return throwError(() => error);
     }),

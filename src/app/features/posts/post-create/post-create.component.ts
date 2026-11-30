@@ -16,6 +16,7 @@ import { PostService } from '../post.service';
   styleUrl: './post-create.component.scss',
 })
 export class PostCreateComponent {
+
   protected readonly form;
 
   protected isSaving = false;
@@ -47,7 +48,10 @@ export class PostCreateComponent {
     const post: IPostCreate = {
       title: value.title.trim(),
       body: value.body.trim(),
-      tags: value.tags.split(',').map((tag) => tag.trim()).filter((tag) => tag !== ''),
+      tags: value.tags
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter((tag) => tag !== ''),
       reactions: { likes: value.likes, dislikes: value.dislikes },
       views: value.views,
       userId: value.userId,
@@ -65,4 +69,5 @@ export class PostCreateComponent {
       },
     });
   }
+
 }

@@ -30,6 +30,7 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs';
   `,
 })
 export class UsersFilterComponent {
+
   @Output() readonly filterChanged = new EventEmitter<string>();
   protected readonly nameFilter = new FormControl('', { nonNullable: true });
 
@@ -43,4 +44,5 @@ export class UsersFilterComponent {
       )
       .subscribe((name) => this.filterChanged.emit(name));
   }
+
 }

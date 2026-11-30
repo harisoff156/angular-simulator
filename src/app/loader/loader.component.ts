@@ -9,5 +9,7 @@ import { LoaderService } from '../services/loader.service';
   styleUrl: './loader.component.scss',
 })
 export class LoaderComponent {
+
   constructor(protected readonly loaderService: LoaderService) {}
+
 }

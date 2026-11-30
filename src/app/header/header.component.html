@@ -15,7 +15,8 @@
                 routerLinkActive="navbar__link--active"
                 [routerLinkActiveOptions]="activeLinkOptions"
                 ariaCurrentWhenActive="page"
-              >{{ link.label }}</a>
+                >{{ link.label }}</a
+              >
             </li>
           }
         }
@@ -61,9 +62,7 @@
         <p class="navbar__date">{{ currentDate }}</p>
       } @else {
         <div class="navbar__counter" aria-label="Счётчик кликов">
-          <button type="button" (click)="increaseCount()" aria-label="Увеличить счётчик">
-            +
-          </button>
+          <button type="button" (click)="increaseCount()" aria-label="Увеличить счётчик">+</button>
           <output aria-live="polite">{{ clickCount }}</output>
           <button
             type="button"

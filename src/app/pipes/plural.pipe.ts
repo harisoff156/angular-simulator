@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({ name: 'plural' })
 export class PluralPipe implements PipeTransform {
+
   transform(value: number | string, one: string, few: string, many: string): string {
     const count = Math.abs(Math.trunc(Number(value)));
 
@@ -26,4 +27,5 @@ export class PluralPipe implements PipeTransform {
 
     return many;
   }
+
 }
