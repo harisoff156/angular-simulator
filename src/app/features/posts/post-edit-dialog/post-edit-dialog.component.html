@@ -1,0 +1,27 @@
+<form class="post-edit" [formGroup]="form" (ngSubmit)="save()">
+  <label class="post-edit__field">
+    <span>Заголовок</span>
+    <input pInputText formControlName="title" />
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      <small class="post-edit__error">Введите заголовок</small>
+    }
+  </label>
+
+  <label class="post-edit__field">
+    <span>Теги (через запятую)</span>
+    <input pInputText formControlName="tags" />
+  </label>
+
+  <label class="post-edit__field">
+    <span>Просмотры</span>
+    <p-inputnumber formControlName="views" [min]="0" [useGrouping]="false" />
+    @if (form.controls.views.touched && form.controls.views.invalid) {
+      <small class="post-edit__error">Введите число от 0</small>
+    }
+  </label>
+
+  <div class="post-edit__actions">
+    <p-button label="Отмена" severity="secondary" type="button" (onClick)="cancel()" />
+    <p-button label="Сохранить" type="submit" />
+  </div>
+</form>

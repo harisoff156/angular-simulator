@@ -1,0 +1,23 @@
+.posts {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.posts__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.posts__header h1 {
+  margin: 0;
+}
+
+.posts__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
