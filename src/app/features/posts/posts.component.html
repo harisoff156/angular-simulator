@@ -1,0 +1,62 @@
+<section class="posts">
+  <div class="posts__header">
+    <h1>Посты</h1>
+    <p-button label="Создать пост" icon="pi pi-plus" routerLink="/posts/create" />
+  </div>
+
+  <p-contextmenu #contextMenu [model]="menuItems" />
+
+  <p-table
+    [value]="tableRows"
+    [lazy]="true"
+    (onLazyLoad)="loadPosts($event)"
+    [paginator]="true"
+    [rows]="rows"
+    [first]="first"
+    [totalRecords]="totalRecords"
+    [rowsPerPageOptions]="rowsPerPageOptions"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Записи {first}–{last} из {totalRecords}"
+    [contextMenu]="contextMenu"
+    [(contextMenuSelection)]="selectedPost"
+    [tableStyle]="{ 'min-width': '40rem' }"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Заголовок</th>
+        <th>Теги</th>
+        <th>Просмотры</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-post>
+      <tr
+        [pContextMenuRow]="post"
+        [pContextMenuRowDisabled]="loading"
+        (dblclick)="!loading && openPost(post)"
+      >
+        @if (loading) {
+          <td><p-skeleton width="80%" /></td>
+          <td><p-skeleton width="50%" /></td>
+          <td><p-skeleton width="30%" /></td>
+        } @else {
+          <td>{{ post.title }}</td>
+          <td>
+            <div class="posts__tags">
+              @for (tag of post.tags; track tag) {
+                <p-tag [value]="tag" severity="secondary" />
+              }
+            </div>
+          </td>
+          <td>{{ post.views }}</td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="3">Постов нет</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>

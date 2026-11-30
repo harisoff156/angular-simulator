@@ -1,0 +1,19 @@
+.post-edit {
+  display: grid;
+  gap: 16px;
+}
+
+.post-edit__field {
+  display: grid;
+  gap: 6px;
+}
+
+.post-edit__error {
+  color: var(--p-red-500);
+}
+
+.post-edit__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
