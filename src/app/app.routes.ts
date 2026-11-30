@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './features/auth/admin.guard';
 import { authGuard } from './features/auth/auth.guard';
 
 // Каждый роут грузится лениво: код страницы попадает в отдельный chunk
@@ -25,10 +26,15 @@ export const routes: Routes = [
       {
         path: 'users',
         title: 'Пользователи · РумТибет',
+        // Только для администратора: canActivateChild проверяет и все дочерние роуты.
+        canActivate: [adminGuard],
+        canActivateChild: [adminGuard],
         loadChildren: () => import('./users-page/users.routes').then((m) => m.USERS_ROUTES),
       },
       {
         path: 'posts',
+        canActivate: [adminGuard],
+        canActivateChild: [adminGuard],
         loadChildren: () => import('./features/posts/posts.routes').then((m) => m.POSTS_ROUTES),
       },
       {

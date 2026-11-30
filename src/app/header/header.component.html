@@ -5,17 +5,20 @@
       <span class="navbar__logo-text">{{ companyName }}</span>
     </a>
 
-    @if (user$ | async) {
+    @if (user$ | async; as user) {
       <ul class="navbar__links">
         @for (link of links; track link.path) {
-          <li>
-            <a
-              [routerLink]="link.path"
-              routerLinkActive="navbar__link--active"
-              [routerLinkActiveOptions]="activeLinkOptions"
-              ariaCurrentWhenActive="page"
-            >{{ link.label }}</a>
-          </li>
+          <!-- Разделы администратора обычному пользователю не показываем. -->
+          @if (!link.adminOnly || user.role === adminRole) {
+            <li>
+              <a
+                [routerLink]="link.path"
+                routerLinkActive="navbar__link--active"
+                [routerLinkActiveOptions]="activeLinkOptions"
+                ariaCurrentWhenActive="page"
+              >{{ link.label }}</a>
+            </li>
+          }
         }
       </ul>
     }
