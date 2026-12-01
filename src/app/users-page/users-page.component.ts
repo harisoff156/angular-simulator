@@ -2,7 +2,9 @@ import { AsyncPipe } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
+import { GradientBorderDirective } from '../directives/gradient-border.directive';
 import { User } from '../models/user';
+import { PluralPipe } from '../pipes/plural.pipe';
 import { UserService } from '../services/user.service';
 import { UserCardComponent } from './user-card/user-card.component';
 import { UserCreateComponent } from './user-create/user-create.component';
@@ -10,7 +12,14 @@ import { UsersFilterComponent } from './users-filter/users-filter.component';
 
 @Component({
   selector: 'app-users-page',
-  imports: [AsyncPipe, UserCardComponent, UserCreateComponent, UsersFilterComponent],
+  imports: [
+    AsyncPipe,
+    GradientBorderDirective,
+    PluralPipe,
+    UserCardComponent,
+    UserCreateComponent,
+    UsersFilterComponent,
+  ],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
 })

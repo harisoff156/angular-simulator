@@ -1,16 +1,23 @@
 import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { BoldOnHoverDirective } from '../../directives/bold-on-hover.directive';
+import { GradientBorderDirective, GradientSettings } from '../../directives/gradient-border.directive';
 import { User } from '../../models/user';
 
 @Component({
   selector: 'app-user-create',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BoldOnHoverDirective, GradientBorderDirective],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss',
 })
 export class UserCreateComponent {
   @Output() readonly userCreated = new EventEmitter<User>();
   private readonly formBuilder = inject(FormBuilder).nonNullable;
+
+  // Настройки градиентной рамки для всех инпутов формы (delay и thickness — по умолчанию)
+  protected readonly inputGradient: GradientSettings = {
+    colors: ['#3b8f8c', '#d9a46d', '#aa5151'],
+  };
 
   protected readonly userForm = this.formBuilder.group({
     name: ['', Validators.maxLength(80)],
