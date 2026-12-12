@@ -12,7 +12,6 @@ export class StorageService {
     try {
       return JSON.parse(value) as T;
     } catch {
-      // Preserve strings written by the previous implementation.
       return value as T;
     }
   }

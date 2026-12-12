@@ -14,8 +14,6 @@ export interface GradientSettings {
   thickness?: string;
 }
 
-// Через delay мс после наведения добавляет анимированный градиентный бордер.
-// Использование: <input appGradientBorder [GradientConfiguration]="{ delay: 500, thickness: '3px' }" />
 @Directive({ selector: '[appGradientBorder]' })
 export class GradientBorderDirective implements OnDestroy {
   @Input() GradientConfiguration?: GradientSettings;
@@ -33,7 +31,6 @@ export class GradientBorderDirective implements OnDestroy {
 
   @HostListener('mouseenter')
   protected onMouseEnter(): void {
-    // Если таймер уже идёт, не запускаем второй
     this.clearTimer();
 
     const delay = this.GradientConfiguration?.delay ?? this.defaultDelay;
@@ -68,14 +65,12 @@ export class GradientBorderDirective implements OnDestroy {
     const fill = 'linear-gradient(var(--p-content-background), var(--p-content-background))';
     const border = `linear-gradient(90deg, ${colors.join(', ')})`;
 
-    // Прозрачная рамка + два фона: сплошной внутри (padding-box) и градиент под рамкой (border-box)
     this.setStyle('border', `${thickness} solid transparent`);
     this.setStyle('background-image', `${fill}, ${border}`);
     this.setStyle('background-origin', 'padding-box, border-box');
     this.setStyle('background-clip', 'padding-box, border-box');
     this.setStyle('background-size', '100% 100%, 300% 100%');
 
-    // Анимация описана в src/styles.scss
     this.renderer.addClass(this.element.nativeElement, 'gradient-border-active');
   }
 

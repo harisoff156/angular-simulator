@@ -1,4 +1,3 @@
-//переменные
 
 type TStatus = 'loading' | 'success' | 'error';
 let st4tus: TStatus = 'loading';
@@ -7,7 +6,6 @@ type TTextFormat = 'uppercase' | 'lowercase' | 'capitalize';
 let textFormat: TTextFormat = 'uppercase';
 
 
-//интерфейсы
 
 interface IUser {
   id: number;
@@ -22,7 +20,6 @@ interface ISubscriber extends IUser {
   subscribes: number;
 }
 
-//функции
 
 function sum(a: number, b: number): number {
   return a + b;
@@ -50,7 +47,6 @@ function removeCharacter(str: string, charToRemove: string): string {
 }
 
 
-//массивы
 
 const users: IUser[] = [
   {

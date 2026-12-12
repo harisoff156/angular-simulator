@@ -14,7 +14,6 @@ export class UserCreateComponent {
   @Output() readonly userCreated = new EventEmitter<User>();
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
-  // Настройки градиентной рамки для всех инпутов формы (delay и thickness — по умолчанию)
   protected readonly inputGradient: GradientSettings = {
     colors: ['#3b8f8c', '#d9a46d', '#aa5151'],
   };

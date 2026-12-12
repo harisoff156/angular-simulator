@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, defer, finalize, Observable, of, tap } from 'rxjs';
 import { User } from '../models/user';
 import { LoaderService } from './loader.service';
-import { MessageService } from './message.service';
 import { StorageService as LocalStorageService } from './storage.service';
 import { UserApiService } from './user-api.service';
 
@@ -15,7 +14,6 @@ export class UserService {
   constructor(
     private readonly userApi: UserApiService,
     private readonly loaderService: LoaderService,
-    private readonly messageService: MessageService,
     private readonly storage: LocalStorageService,
   ) {}
 
@@ -52,10 +50,7 @@ export class UserService {
       this.loaderService.showLoader();
       return this.userApi.getUsers().pipe(
         tap((users) => this.setUsers(users)),
-        catchError(() => {
-          this.messageService.showError('Не удалось загрузить пользователей');
-          return of(this.usersSubject.value);
-        }),
+        catchError(() => of(this.usersSubject.value)),
         finalize(() => this.loaderService.hideLoader()),
       );
     });

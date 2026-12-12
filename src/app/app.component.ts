@@ -30,7 +30,6 @@ export class AppComponent {
     private readonly storage: StorageService,
     protected readonly loaderService: LoaderService,
     iconLibrary: FaIconLibrary,
-    // Создаём сервис при старте, чтобы сохранённая тема применилась сразу.
     private readonly themeService: ThemeService,
   ) {
     iconLibrary.addIconPacks(fas, far, fab);

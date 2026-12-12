@@ -2,7 +2,9 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { errorInterceptor } from './interceptors/error.interceptor';
+import { loggingInterceptor } from './interceptors/logging.interceptor';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -14,7 +16,7 @@ export const appConfig: ApplicationConfig = {
       scrollPositionRestoration: 'enabled',
     })),
     provideZoneChangeDetection(),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([loggingInterceptor, errorInterceptor])),
     providePrimeNG({
       theme: {
         preset: Aura,

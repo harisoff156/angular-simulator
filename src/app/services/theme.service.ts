@@ -19,7 +19,6 @@ const PRESETS = { aura: Aura, lara: Lara, nora: Nora };
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  // Единый источник состояния: значения читаем из хранилища или берём по умолчанию.
   private readonly themeSubject: BehaviorSubject<ThemeName>;
   private readonly modeSubject: BehaviorSubject<ColorMode>;
 
