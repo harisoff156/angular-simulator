@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, defer, finalize, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, defer, Observable, of, tap } from 'rxjs';
 import { User } from '../models/user';
-import { LoaderService } from './loader.service';
 import { StorageService as LocalStorageService } from './storage.service';
 import { UserApiService } from './user-api.service';
 
@@ -13,7 +12,6 @@ export class UserService {
 
   constructor(
     private readonly userApi: UserApiService,
-    private readonly loaderService: LoaderService,
     private readonly storage: LocalStorageService,
   ) {}
 
@@ -47,11 +45,9 @@ export class UserService {
         return of(savedUsers);
       }
 
-      this.loaderService.showLoader();
       return this.userApi.getUsers().pipe(
         tap((users) => this.setUsers(users)),
         catchError(() => of(this.usersSubject.value)),
-        finalize(() => this.loaderService.hideLoader()),
       );
     });
   }

@@ -1,0 +1,31 @@
+.post-create {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.post-create__form {
+  display: grid;
+  gap: 16px;
+}
+
+.post-create__field {
+  display: grid;
+  gap: 6px;
+}
+
+.post-create__numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.post-create__error {
+  color: var(--p-red-500);
+}
+
+.post-create__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,50 @@
+<section class="post-create">
+  <h1>Новый пост</h1>
+
+  <form class="post-create__form" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="post-create__field">
+      <span>Заголовок</span>
+      <input pInputText formControlName="title" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <small class="post-create__error">Введите заголовок</small>
+      }
+    </label>
+
+    <label class="post-create__field">
+      <span>Текст</span>
+      <textarea pTextarea rows="5" formControlName="body"></textarea>
+      @if (form.controls.body.touched && form.controls.body.invalid) {
+        <small class="post-create__error">Введите текст поста</small>
+      }
+    </label>
+
+    <label class="post-create__field">
+      <span>Теги (через запятую)</span>
+      <input pInputText formControlName="tags" />
+    </label>
+
+    <div class="post-create__numbers">
+      <label class="post-create__field">
+        <span>ID автора</span>
+        <p-inputnumber formControlName="userId" [min]="1" [useGrouping]="false" />
+      </label>
+      <label class="post-create__field">
+        <span>Лайки</span>
+        <p-inputnumber formControlName="likes" [min]="0" [useGrouping]="false" />
+      </label>
+      <label class="post-create__field">
+        <span>Дизлайки</span>
+        <p-inputnumber formControlName="dislikes" [min]="0" [useGrouping]="false" />
+      </label>
+      <label class="post-create__field">
+        <span>Просмотры</span>
+        <p-inputnumber formControlName="views" [min]="0" [useGrouping]="false" />
+      </label>
+    </div>
+
+    <div class="post-create__actions">
+      <p-button label="Отмена" severity="secondary" routerLink="/posts" />
+      <p-button label="Создать" type="submit" [disabled]="isSaving" />
+    </div>
+  </form>
+</section>
