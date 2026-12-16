@@ -5,18 +5,27 @@
       <span class="navbar__logo-text">{{ companyName }}</span>
     </a>
 
-    <ul class="navbar__links">
-      @for (link of links; track link.path) {
-        <li>
-          <a
-            [routerLink]="link.path"
-            routerLinkActive="navbar__link--active"
-            [routerLinkActiveOptions]="activeLinkOptions"
-            ariaCurrentWhenActive="page"
-          >{{ link.label }}</a>
-        </li>
-      }
-    </ul>
+    @if (user$ | async) {
+      <ul class="navbar__links">
+        @for (link of links; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="navbar__link--active"
+              [routerLinkActiveOptions]="activeLinkOptions"
+              ariaCurrentWhenActive="page"
+            >{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (user$ | async; as user) {
+      <div class="navbar__user">
+        <span class="navbar__user-name">{{ user.firstName }} {{ user.lastName }}</span>
+        <button class="navbar__logout" type="button" (click)="logout()">Выйти</button>
+      </div>
+    }
 
     <a class="navbar__button" href="#contacts">Консультация</a>
   </nav>

@@ -59,6 +59,24 @@
   color: #f2be22;
 }
 
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fdfdfd;
+  font-size: 14px;
+}
+
+.navbar__logout {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .navbar__button {
   padding: 12px 24px;
   border-radius: 4px;

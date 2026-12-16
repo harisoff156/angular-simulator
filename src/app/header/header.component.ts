@@ -7,6 +7,8 @@ import { ToggleSwitch } from 'primeng/toggleswitch';
 import { map, Observable } from 'rxjs';
 import { ColorMode, ThemeName, ThemeService } from '../services/theme.service';
 import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../features/auth/auth.service';
+import { IAuthUser } from '../features/auth/models/auth';
 
 @Component({
   selector: 'app-header',
@@ -39,10 +41,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ];
   protected readonly theme$: Observable<ThemeName>;
   protected readonly isDark$: Observable<boolean>;
+  protected readonly user$: Observable<IAuthUser | null>;
 
   private timerId: number | undefined;
 
-  constructor(private readonly themeService: ThemeService) {
+  constructor(
+    private readonly themeService: ThemeService,
+    private readonly authService: AuthService,
+  ) {
+    this.user$ = this.authService.user$;
     this.theme$ = this.themeService.theme$;
     this.isDark$ = this.themeService.mode$.pipe(map((mode) => mode === 'dark'));
   }
@@ -76,6 +83,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected changeMode(isDark: boolean): void {
     const mode: ColorMode = isDark ? 'dark' : 'light';
     this.themeService.setMode(mode);
+  }
+
+  protected logout(): void {
+    this.authService.logout();
   }
 
   protected toggleWidget(): void {
