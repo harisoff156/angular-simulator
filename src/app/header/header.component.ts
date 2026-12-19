@@ -7,6 +7,7 @@ import { ToggleSwitch } from 'primeng/toggleswitch';
 import { map, Observable } from 'rxjs';
 import { ColorMode, ThemeName, ThemeService } from '../services/theme.service';
 import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { ADMIN_ROLE } from '../features/auth/admin.guard';
 import { AuthService } from '../features/auth/auth.service';
 import { IAuthUser } from '../features/auth/models/auth';
 
@@ -18,10 +19,11 @@ import { IAuthUser } from '../features/auth/models/auth';
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   protected readonly links = [
-    { label: 'Главная', path: '/' },
-    { label: 'Пользователи', path: '/users' },
-    { label: 'Посты', path: '/posts' },
+    { label: 'Главная', path: '/', adminOnly: false },
+    { label: 'Пользователи', path: '/users', adminOnly: true },
+    { label: 'Посты', path: '/posts', adminOnly: true },
   ];
+  protected readonly adminRole = ADMIN_ROLE;
   protected readonly activeLinkOptions: IsActiveMatchOptions = {
     paths: 'exact',
     queryParams: 'ignored',
